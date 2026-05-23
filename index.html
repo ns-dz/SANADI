@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>سندي | SANDI - لوحة تواصل ذكية</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome 6 (أيقونات احترافية) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.3s ease;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* الوضع الفاتح - أزرق وأبيض */
+body.light-mode {
+    background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+    color: #1e293b;
+}
+
+body.light-mode .card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+body.light-mode .card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 8px 25px rgba(37,99,235,0.12);
+}
+
+body.light-mode .sentence-box {
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+body.light-mode #sentence {
+    background: #f8fafc;
+    border-right-color: #3b82f6;
+}
+
+body.light-mode .category {
+    color: #1e40af;
+}
+
+body.light-mode .subtitle {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+body.light-mode .human-message {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-color: #3b82f6;
+}
+
+/* الوضع الداكن */
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+}
+
+body.dark-mode .card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+body.dark-mode .card:hover {
+    background: #334155;
+    border-color: #60a5fa;
+}
+
+body.dark-mode .sentence-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+body.dark-mode #sentence {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-right-color: #60a5fa;
+}
+
+body.dark-mode .category {
+    color: #93c5fd;
+}
+
+body.dark-mode .subtitle {
+    background: #1e293b;
+    color: #93c5fd;
+}
+
+body.dark-mode .clear {
+    background: #334155;
+    color: #f87171;
+}
+
+body.dark-mode .human-message {
+    background: linear-gradient(135deg, #1e293b, #1e1b4b);
+    border-color: #60a5fa;
+}
+
+body.dark-mode .human-message-text {
+    color: #c7d2fe;
+}
+
+/* زر تبديل الوضع */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+}
+
+body.dark-mode .theme-toggle {
+    background: #1e293b;
+    color: #fbbf24;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05) rotate(8deg);
+}
+
+/* الهيدر */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 10px;
+}
+
+h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #2563eb;
+}
+
+body.dark-mode h1 {
+    color: #60a5fa;
+}
+
+.subtitle {
+    font-size: 18px;
+    font-weight: 500;
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 40px;
+    backdrop-filter: blur(5px);
+}
+
+/* صندوق الجملة */
+.sentence-box {
+    border-radius: 28px;
+    padding: 25px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+#sentence {
+    font-size: 28px;
+    min-height: 85px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    padding: 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    border-right: 5px solid;
+    word-break: break-word;
+    transition: all 0.3s ease;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 17px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.speak {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+}
+
+.speak:hover {
+    background: #1d4ed8;
+    transform: scale(1.02);
+}
+
+.clear {
+    background: #f1f5f9;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+}
+
+.clear:hover {
+    background: #fee2e2;
+    transform: scale(1.02);
+}
+
+/* شريط التقدم */
+.speech-progress {
+    margin-top: 15px;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    display: none;
+}
+
+.speech-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    transition: width 0.08s linear;
+    border-radius: 4px;
+}
+
+/* الفئات */
+.category {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 35px 0 15px 0;
+    padding-right: 15px;
+    border-right: 5px solid #2563eb;
+    display: inline-block;
+}
+
+/* شبكة البطاقات */
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+/* البطاقات */
+.card {
+    padding: 18px 12px;
+    border-radius: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card:active {
+    transform: scale(0.97);
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+    color: #2563eb;
+}
+
+body.dark-mode .icon {
+    color: #60a5fa;
+}
+
+.word {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.card.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    transform: scale(0.98);
+}
+
+body.dark-mode .card.active {
+    background: #2563eb20;
+}
+
+/* رسالة إنسانية */
+.human-message {
+    border-radius: 28px;
+    padding: 35px;
+    margin: 50px 0 30px;
+    text-align: center;
+    border: 2px solid;
+    transition: all 0.3s ease;
+}
+
+.human-message-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.human-message-text {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.human-message-author {
+    margin-top: 20px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* الفوتر */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 25px;
+    font-size: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+body.dark-mode .footer {
+    border-top-color: #334155;
+}
+
+/* تأثيرات الحركة */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.3s ease backwards;
+}
+
+/* توافق الجوال */
+@media (max-width: 640px) {
+    body {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 38px;
+    }
+    
+    .subtitle {
+        font-size: 14px;
+    }
+    
+    #sentence {
+        font-size: 20px;
+        padding: 15px;
+    }
+    
+    button {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+    
+    .card {
+        padding: 14px 8px;
+    }
+    
+    .icon {
+        font-size: 35px;
+    }
+    
+    .word {
+        font-size: 15px;
+    }
+    
+    .category {
+        font-size: 20px;
+    }
+    
+    .human-message-text {
+        font-size: 17px;
+    }
+    
+    .theme-toggle {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+        top: 15px;
+        left: 15px;
+    }
+}
+</style>
+</head>
+<body class="light-mode">
+
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+    <i class="fas fa-moon"></i>
+</button>
+
+<div class="header">
+    <h1><i class="fas fa-hands-helping"></i> سندي | SANDI</h1>
+    <div class="subtitle"><i class="fas fa-microphone-alt"></i> لوحة تواصل ذكية .. كل كلمة تفتح قلب</div>
+</div>
+
+<div class="sentence-box">
+    <div id="sentence"></div>
+    <div class="speech-progress" id="speechProgress">
+        <div class="speech-progress-bar" id="speechProgressBar"></div>
+    </div>
+    <div class="buttons">
+        <button class="speak" onclick="speakSentence()"><i class="fas fa-volume-up"></i> نطق الجملة</button>
+        <button class="clear" onclick="clearSentence()"><i class="fas fa-trash-alt"></i> مسح الكل</button>
+    </div>
+</div>
+
+<div id="content"></div>
+
+<!-- رسالة إنسانية مؤثرة -->
+<div class="human-message">
+    <div class="human-message-icon">
+        <i class="fas fa-heart"></i> <i class="fas fa-hand-holding-heart"></i> <i class="fas fa-star-of-life"></i>
+    </div>
+    <div class="human-message-text">
+        "ليس العيب أن لا تتكلم، العيب أن لا تجد من يفهمك.<br>
+        <strong>سندي</strong> هنا ليُترجم مشاعرك، ليخبر العالم أن صمتك ليس فراغاً،<br>
+        بل لغة مميزة فقط تحتاج من يُحسن الإصغاء و التواصل."
+    </div>
+    <div class="human-message-author">
+        <i class="fas fa-smile-wink"></i> لأن التواصل حق إنساني للجميع <i class="fas fa-smile-wink"></i>
+    </div>
+</div>
+
+<div class="footer">
+    <i class="fas fa-fingerprint"></i> اضغط على أي رمز أو كلمة — شكّل جملتك — واستمع إليها بصوت واضح <i class="fas fa-ear-listen"></i>
+</div>
+
+<script>
+// قاعدة بيانات موسعة - أكثر من 100 كلمة وجملة
+const categories = {
+    "الاحتياجات الأساسية": [
+        ["fas fa-tint", "ماء"], ["fas fa-utensils", "طعام"], ["fas fa-apple-alt", "تفاحة"], ["fas fa-bread-slice", "خبز"], ["fas fa-mug-hot", "حليب"],
+        ["fas fa-pizza-slice", "بيتزا"], ["fas fa-drumstick-bite", "دجاج"], ["fas fa-french-fries", "بطاطا"], ["fas fa-candy-cane", "شوكولا"], ["fas fa-apple-alt", "موز"],
+        ["fas fa-mug-hot", "قهوة"], ["fas fa-wine-bottle", "عصير"], ["fas fa-utensils", "أرز"], ["fas fa-egg", "بيض"], ["fas fa-cake-candles", "حلوى"],
+        ["fas fa-carrot", "سلطة"], ["fas fa-mug-hot", "شوربة"], ["fas fa-bread-slice", "ساندويش"], ["fas fa-fish", "سمك"], ["fas fa-cheese", "جبن"]
+    ],
+    
+    "المشاعر والأحاسيس": [
+        ["fas fa-smile", "سعيد"], ["fas fa-frown", "حزين"], ["fas fa-angry", "غاضب"], ["fas fa-tired", "متعب"], ["fas fa-fearful", "خائف"],
+        ["fas fa-heart", "أحب"], ["fas fa-laugh-beam", "مرتاح"], ["fas fa-sad-tear", "أبكي"], ["fas fa-head-side-vr", "متألم"], ["fas fa-thermometer-high", "مريض"],
+        ["fas fa-snowflake", "بردان"], ["fas fa-temperature-high", "حران"], ["fas fa-kiss-wink-heart", "ممتن"], ["fas fa-hands-helping", "بحاجة لعناق"], ["fas fa-peace", "هادئ"],
+        ["fas fa-grin-hearts", "معجب"], ["fas fa-dizzy", "مندهش"], ["fas fa-flushed", "مرتبك"], ["fas fa-grimace", "منزعج"], ["fas fa-surprise", "متفاجئ"]
+    ],
+    
+    "جمل شائعة (أكثر من 30 جملة)": [
+        ["fas fa-heart", "أحبك"], ["fas fa-hand-peace", "شكراً جزيلاً"], ["fas fa-smile", "كيف حالك؟"], ["fas fa-home", "أريد الذهاب للمنزل"],
+        ["fas fa-toilet", "أريد الحمام"], ["fas fa-pills", "أحتاج دواء"], ["fas fa-user-md", "أريد طبيباً"], ["fas fa-bed", "أريد النوم"],
+        ["fas fa-utensils", "أريد أن آكل"], ["fas fa-mug-hot", "أريد أن أشرب"], ["fas fa-gamepad", "أريد أن ألعب"], ["fas fa-book", "أريد أن أقرأ"],
+        ["fas fa-walking", "أريد الخروج"], ["fas fa-tired", "أنا متعب جداً"], ["fas fa-bandaid", "أنا أتألم"], ["fas fa-music", "أحب الموسيقى"],
+        ["fas fa-users", "اشتقت لعائلتي"], ["fas fa-hands-helping", "ساعدني من فضلك"], ["fas fa-check", "نعم أوافق"], ["fas fa-times", "لا أوافق"],
+        ["fas fa-clock", "بسرعة"], ["fas fa-school", "أريد الذهاب للمدرسة"], ["fas fa-shopping-cart", "أريد التسوق"], ["fas fa-tv", "أريد مشاهدة التلفاز"],
+        ["fas fa-dog", "أريد الخروج مع الحيوان"], ["fas fa-coffee", "أريد استراحة"], ["fas fa-bath", "أريد الاستحمام"], ["fas fa-phone", "أريد الاتصال"],
+        ["fas fa-envelope", "أريد إرسال رسالة"], ["fas fa-car", "أريد ركوب السيارة"], ["fas fa-plane", "أريد السفر"], ["fas fa-camera", "أريد التصوير"]
+    ],
+    
+    "الأشخاص": [
+        ["fas fa-female", "أمي"], ["fas fa-male", "أبي"], ["fas fa-boy", "أخي"], ["fas fa-girl", "أختي"], ["fas fa-user-md", "طبيب"],
+        ["fas fa-chalkboard-teacher", "معلمتي"], ["fas fa-user-shield", "شرطي"], ["fas fa-user", "جدي"], ["fas fa-user", "جدتي"], ["fas fa-baby-carriage", "طفل"],
+        ["fas fa-user-friends", "صديقي"], ["fas fa-user-nurse", "معالجتي"], ["fas fa-user-graduate", "مدير المدرسة"], ["fas fa-user-tie", "مدير"], ["fas fa-hand-sparkles", "المساعدة الاجتماعية"]
+    ],
+    
+    "الأفعال والحركات": [
+        ["fas fa-walking", "أمشي"], ["fas fa-running", "أجري"], ["fas fa-bed", "أنام"], ["fas fa-utensils", "آكل"], ["fas fa-mug-hot", "أشرب"],
+        ["fas fa-hands", "أغسل"], ["fas fa-book", "أقرأ"], ["fas fa-pen", "أكتب"], ["fas fa-gamepad", "ألعب"], ["fas fa-headphones", "أسمع"],
+        ["fas fa-tv", "أشاهد"], ["fas fa-brain", "أفكر"], ["fas fa-comments", "أتحدث"], ["fas fa-hand-peace", "أريد"], ["fas fa-heart", "أحب"],
+        ["fas fa-shower", "أستحم"], ["fas fa-broom", "أنظف"], ["fas fa-car", "أركب"], ["fas fa-laptop", "أعمل على الحاسوب"], ["fas fa-phone", "أتصل"]
+    ],
+    
+    "الأماكن": [
+        ["fas fa-home", "البيت"], ["fas fa-school", "المدرسة"], ["fas fa-hospital", "المستشفى"], ["fas fa-mosque", "المسجد"],
+        ["fas fa-tree", "الحديقة"], ["fas fa-water", "البحر"], ["fas fa-store", "المتجر"], ["fas fa-utensils", "المطعم"],
+        ["fas fa-toilet", "الحمام"], ["fas fa-bed", "غرفة النوم"], ["fas fa-couch", "غرفة المعيشة"], ["fas fa-book", "المكتبة"],
+        ["fas fa-dumbbell", "النادي الرياضي"], ["fas fa-bus", "محطة الحافلات"], ["fas fa-train", "محطة القطار"], ["fas fa-church", "الكنيسة"]
+    ],
+    
+    "الأشياء": [
+        ["fas fa-mobile-alt", "هاتف"], ["fas fa-laptop", "حاسوب"], ["fas fa-book", "كتاب"], ["fas fa-pen", "قلم"], ["fas fa-bag-shopping", "حقيبة"],
+        ["fas fa-puzzle-piece", "لعبتي"], ["fas fa-futbol", "كرة"], ["fas fa-car", "سيارة"], ["fas fa-clock", "ساعة"], ["fas fa-key", "مفتاح"],
+        ["fas fa-lightbulb", "ضوء"], ["fas fa-camera", "كاميرا"], ["fas fa-headphones", "سماعات"], ["fas fa-chair", "كرسي"], ["fas fa-bed", "سرير"],
+        ["fas fa-glasses", "نظارات"], ["fas fa-watch", "ساعة يد"], ["fas fa-ring", "خاتم"], ["fas fa-wallet", "محفظة"], ["fas fa-umbrella", "مظلة"]
+    ],
+    
+    "كلمات مساعدة": [
+        ["fas fa-check", "نعم"], ["fas fa-times", "لا"], ["fas fa-hand-peace", "من فضلك"], ["fas fa-heart", "شكراً"], ["fas fa-ambulance", "ساعدني"],
+        ["fas fa-phone-alt", "اتصل"], ["fas fa-hourglass-half", "انتظر قليلاً"], ["fas fa-arrow-right", "اذهب"], ["fas fa-arrow-left", "تعال"],
+        ["fas fa-volume-up", "ارفع الصوت"], ["fas fa-volume-mute", "اخفض الصوت"], ["fas fa-exclamation-triangle", "خطر"], ["fas fa-sad-tear", "آسف"],
+        ["fas fa-redo", "مرة أخرى"], ["fas fa-star", "ممتاز"], ["fas fa-thumbs-up", "جيد"], ["fas fa-thumbs-down", "سيئ"], ["fas fa-question", "لماذا؟"]
+    ],
+    
+    "الحيوانات": [
+        ["fas fa-dog", "كلب"], ["fas fa-cat", "قطة"], ["fas fa-dove", "عصفور"], ["fas fa-fish", "سمكة"], ["fas fa-horse", "حصان"],
+        ["fas fa-paw", "أسد"], ["fas fa-paw", "جمل"], ["fas fa-drumstick-bite", "دجاجة"], ["fas fa-carrot", "أرنب"], ["fas fa-paw", "باندا"],
+        ["fas fa-paw", "زرافة"], ["fas fa-paw", "فيل"], ["fas fa-frog", "ضفدع"], ["fas fa-hippo", "فرس النهر"], ["fas fa-kiwi-bird", "نعامة"]
+    ],
+    
+    "الملابس": [
+        ["fas fa-tshirt", "قميص"], ["fas fa-socks", "بنطال"], ["fas fa-shoe-prints", "حذاء"], ["fas fa-tshirt", "معطف"], ["fas fa-hat-cowboy", "قبعة"],
+        ["fas fa-socks", "جوارب"], ["fas fa-tshirt", "فستان"], ["fas fa-bag-shopping", "حقيبة"], ["fas fa-glasses", "نظارات"], ["fas fa-scarf", "وشاح"],
+        ["fas fa-vest", "سترة"], ["fas fa-shoe-prints", "صنادل"], ["fas fa-hat-wizard", "قبعة شتوية"], ["fas fa-gloves", "قفازات"]
+    ],
+    
+    "الطقس والزمان": [
+        ["fas fa-sun", "الجو مشمس"], ["fas fa-cloud-rain", "الجو ممطر"], ["fas fa-cloud-showers-heavy", "عاصفة"], ["fas fa-snowflake", "ثلج"],
+        ["fas fa-rainbow", "قوس قزح"], ["fas fa-wind", "رياح قوية"], ["fas fa-moon", "الليل"], ["fas fa-cloud-sun", "جو جميل"],
+        ["fas fa-clock", "الآن"], ["fas fa-calendar-day", "اليوم"], ["fas fa-hourglass", "وقت"], ["fas fa-cloud", "غائم"], ["fas fa-temperature-low", "بارد"]
+    ]
+};
+
+let words = [];
+let currentUtterance = null;
+const content = document.getElementById("content");
+
+// بناء الواجهة
+for(let category in categories){
+    let title = document.createElement("div");
+    title.className = "category";
+    title.innerHTML = `<i class="fas fa-tag"></i> ${category}`;
+    content.appendChild(title);
+    
+    let board = document.createElement("div");
+    board.className = "board";
+    
+    categories[category].forEach(item => {
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div class="icon"><i class="${item[0]}"></i></div>
+            <div class="word">${item[1]}</div>
+        `;
+        card.onclick = () => addWord(item[1], card);
+        board.appendChild(card);
+    });
+    content.appendChild(board);
+}
+
+function addWord(word, cardElement) {
+    words.push(word);
+    document.getElementById("sentence").innerText = words.join(" ");
+    
+    if(cardElement) {
+        cardElement.classList.add('active');
+        setTimeout(() => {
+            cardElement.classList.remove('active');
+        }, 150);
+    }
+    
+    if(navigator.vibrate) {
+        navigator.vibrate(30);
+    }
+}
+
+function speakSentence() {
+    let text = words.join(" ");
+    if(text.trim() === "") return;
+    
+    const progressDiv = document.getElementById('speechProgress');
+    const progressBar = document.getElementById('speechProgressBar');
+    progressDiv.style.display = 'block';
+    
+    if(window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+    }
+    
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    speech.rate = 0.85;
+    speech.pitch = 1;
+    speech.volume = 1;
+    
+    let interval;
+    speech.onstart = () => {
+        let duration = Math.min(7000, (text.length / 12) * 1000);
+        let startTime = Date.now();
+        interval = setInterval(() => {
+            let elapsed = Date.now() - startTime;
+            let percent = Math.min(100, (elapsed / duration) * 100);
+            progressBar.style.width = percent + '%';
+            if(percent >= 100) clearInterval(interval);
+        }, 50);
+    };
+    
+    speech.onend = () => {
+        clearInterval(interval);
+        progressBar.style.width = '100%';
+        setTimeout(() => {
+            progressDiv.style.display = 'none';
+            progressBar.style.width = '0%';
+        }, 300);
+    };
+    
+    speech.onerror = () => {
+        clearInterval(interval);
+        progressDiv.style.display = 'none';
+        progressBar.style.width = '0%';
+    };
+    
+    window.speechSynthesis.speak(speech);
+    currentUtterance = speech;
+}
+
+function clearSentence() {
+    words = [];
+    document.getElementById("sentence").innerText = "";
+    if(window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+    }
+    const progressDiv = document.getElementById('speechProgress');
+    progressDiv.style.display = 'none';
+    document.getElementById('speechProgressBar').style.width = '0%';
+}
+
+function toggleTheme() {
+    const body = document.body;
+    const toggleBtn = document.getElementById('themeToggle');
+    
+    if(body.classList.contains('light-mode')) {
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        toggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        localStorage.setItem('theme', 'dark');
+    } else {
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        toggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme === 'dark') {
+    document.body.classList.remove('light-mode');
+    document.body.classList.add('dark-mode');
+    document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+}
+
+if(typeof speechSynthesis !== 'undefined') {
+    speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+</body>
+</html>
